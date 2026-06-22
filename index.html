@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木屋製作所 — 採用情報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #f7f6f3;
+    --color-surface-2: #efede8;
+    --color-border: #d8d5ce;
+    --color-border-light: #e8e5de;
+    --color-text: #1a1a18;
+    --color-text-muted: #6b6963;
+    --color-text-light: #9e9b94;
+    --color-accent: #1a1a18;
+    --color-accent-line: #b8975a;
+    --font-sans: 'Noto Sans JP', sans-serif;
+    --font-serif: 'Noto Serif JP', serif;
+    --max-w: 1100px;
+    --radius: 4px;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text); line-height: 1.8; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(6px);
+  }
+  .header-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    padding: 0 40px; height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+  .logo-main { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; letter-spacing: 0.06em; color: var(--color-text); }
+  .logo-sub { font-size: 0.58rem; letter-spacing: 0.14em; color: var(--color-text-muted); }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a {
+    font-size: 0.78rem; color: var(--color-text-muted);
+    text-decoration: none; padding: 6px 12px; border-radius: var(--radius);
+    transition: color 0.2s, background 0.2s;
+  }
+  nav a:hover { color: var(--color-text); background: var(--color-surface); }
+  nav a.active { color: var(--color-text); font-weight: 500; background: var(--color-surface); }
+  .btn-cta {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    color: #fff; background: var(--color-accent);
+    padding: 8px 18px; border-radius: var(--radius);
+    text-decoration: none; margin-left: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn-cta:hover { opacity: 0.82; }
+
+  /* ── パンくず ── */
+  .breadcrumb {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-light);
+    padding: 10px 0;
+  }
+  .breadcrumb-inner {
+    max-width: var(--max-w); margin: 0 auto; padding: 0 40px;
+    font-size: 0.65rem; color: var(--color-text-muted);
+    display: flex; gap: 8px; align-items: center;
+  }
+  .breadcrumb-inner span { opacity: 0.5; }
+
+  /* ── SECTION共通 ── */
+  section { padding: 80px 40px; }
+  .section-inner { max-width: var(--max-w); margin: 0 auto; }
+  .section-header { margin-bottom: 48px; }
+  .section-en {
+    font-size: 0.65rem; letter-spacing: 0.2em; color: var(--color-accent-line);
+    text-transform: uppercase; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-en::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--color-accent-line); }
+  .section-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; letter-spacing: 0.04em; }
+  .section-desc { font-size: 0.82rem; color: var(--color-text-muted); margin-top: 10px; max-width: 540px; line-height: 1.9; }
+
+  /* ── ボタン類 ── */
+  .btn-primary {
+    display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+    color: #fff; background: var(--color-accent);
+    padding: 12px 28px; border-radius: var(--radius); text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.82; }
+  .btn-ghost {
+    display: inline-block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--color-text); border: 1px solid var(--color-border);
+    padding: 11px 24px; border-radius: var(--radius); text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: var(--color-surface); }
+  .btn-outline {
+    display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--color-text); border: 1px solid var(--color-border);
+    padding: 11px 32px; border-radius: var(--radius); text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: var(--color-surface); }
+  .tag {
+    font-size: 0.62rem; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 20px; border: 1px solid var(--color-border); color: var(--color-text-muted);
+  }
+
+  /* ════════════════════════════════════
+     01 HERO
+  ════════════════════════════════════ */
+  .hero {
+    position: relative; overflow: hidden; height: 520px;
+    background: var(--color-surface);
+    display: flex; align-items: center;
+  }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.94) 42%, rgba(255,255,255,0) 70%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: var(--max-w); margin: 0 auto; padding: 0 40px; width: 100%;
+  }
+  .hero-badge {
+    display: inline-block; font-size: 0.62rem; letter-spacing: 0.18em;
+    border: 1px solid var(--color-accent-line); color: var(--color-accent-line);
+    padding: 3px 12px; border-radius: 20px; margin-bottom: 16px;
+  }
+  .hero-heading {
+    font-family: var(--font-serif); font-size: 2.2rem; font-weight: 600;
+    line-height: 1.6; letter-spacing: 0.03em; margin-bottom: 16px; max-width: 440px;
+  }
+  .hero-sub {
+    font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.9;
+    max-width: 360px; margin-bottom: 28px;
+  }
+  .hero-actions { display: flex; gap: 12px; align-items: center; }
+
+  /* ════════════════════════════════════
+     02 私たちの仕事
+  ════════════════════════════════════ */
+  .works { background: var(--color-surface); }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .work-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius); overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .work-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .work-card-img {
+    height: 180px; overflow: hidden;
+    background: var(--color-surface-2);
+  }
+  .work-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transition: transform 0.4s ease;
+  }
+  .work-card:hover .work-card-img img { transform: scale(1.04); }
+  .work-card-body { padding: 22px 22px 24px; }
+  .work-num { font-size: 0.6rem; letter-spacing: 0.16em; color: var(--color-accent-line); margin-bottom: 6px; }
+  .work-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .work-card p { font-size: 0.72rem; color: var(--color-text-muted); line-height: 1.9; margin-bottom: 16px; }
+
+  /* ════════════════════════════════════
+     03 インフォグラフィック
+  ════════════════════════════════════ */
+  .numbers { background: var(--color-bg); }
+  .infographic-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+    border: 1px solid var(--color-border-light); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .stat-card {
+    background: var(--color-bg); padding: 36px 20px; text-align: center;
+    border-right: 1px solid var(--color-border-light); position: relative;
+  }
+  .stat-card:last-child { border-right: none; }
+  .stat-icon { font-size: 1.2rem; margin-bottom: 10px; color: var(--color-accent-line); }
+  .stat-num {
+    font-family: var(--font-serif); font-size: 2rem; font-weight: 600;
+    color: var(--color-text); line-height: 1; margin-bottom: 8px;
+  }
+  .stat-unit { font-size: 0.85rem; font-weight: 400; }
+  .stat-label { font-size: 0.65rem; color: var(--color-text-muted); letter-spacing: 0.06em; line-height: 1.5; }
+
+  /* ════════════════════════════════════
+     04 社員インタビュー
+  ════════════════════════════════════ */
+  .interview { background: var(--color-surface); }
+  .interview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .interview-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .iv-photo-area { height: 220px; position: relative; overflow: hidden; background: var(--color-surface-2); }
+  .iv-photo-area img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+  }
+  .iv-role-badge {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(26,26,24,0.82); color: #fff;
+    font-size: 0.58rem; letter-spacing: 0.1em;
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .iv-body { padding: 20px 20px 22px; }
+  .iv-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .iv-dept { font-size: 0.65rem; color: var(--color-text-muted); margin-bottom: 14px; }
+  .iv-qa { margin-bottom: 14px; }
+  .iv-q {
+    font-size: 0.68rem; font-weight: 700; color: var(--color-accent-line);
+    margin-bottom: 4px; display: flex; gap: 6px; align-items: baseline;
+  }
+  .iv-q::before { content: 'Q.'; font-family: var(--font-serif); font-size: 0.75rem; flex-shrink: 0; }
+  .iv-a { font-size: 0.7rem; color: var(--color-text-muted); line-height: 1.85; padding-left: 18px; }
+  .iv-photos-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .iv-sub-photo {
+    height: 80px; overflow: hidden;
+    background: var(--color-surface-2); border-radius: var(--radius);
+  }
+  .iv-sub-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* スケジュール */
+  .iv-schedule {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-light);
+  }
+  .iv-schedule-title {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--color-text); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .iv-schedule-title::before {
+    content: ''; width: 10px; height: 10px;
+    border: 1.3px solid var(--color-accent-line); border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .iv-schedule-row {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--color-border-light);
+  }
+  .iv-schedule-row:last-child { border-bottom: none; }
+  .iv-schedule-time {
+    font-family: var(--font-serif); font-size: 0.72rem; font-weight: 600;
+    color: var(--color-accent-line); flex-shrink: 0; width: 48px;
+  }
+  .iv-schedule-text { font-size: 0.7rem; color: var(--color-text-muted); line-height: 1.6; }
+
+  /* ════════════════════════════════════
+     05 福利厚生
+  ════════════════════════════════════ */
+  .welfare { background: var(--color-bg); }
+  .welfare-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .welfare-card {
+    padding: 24px 20px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    transition: box-shadow 0.2s;
+  }
+  .welfare-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .welfare-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    background: var(--color-surface);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .welfare-icon svg { width: 20px; height: 20px; stroke: var(--color-text-muted); fill: none; stroke-width: 1.5; }
+  .welfare-card h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+  .welfare-card p { font-size: 0.7rem; color: var(--color-text-muted); line-height: 1.85; }
+  .welfare-note { font-size: 0.62rem; color: var(--color-accent-line); margin-top: 4px; font-weight: 600; }
+
+  /* ════════════════════════════════════
+     06 募集要項
+  ════════════════════════════════════ */
+  .recruit { background: var(--color-surface); }
+  .hellowork-banner {
+    background: var(--color-accent);
+    border-radius: var(--radius);
+    padding: 28px 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    color: #fff;
+  }
+  .hw-text { flex: 1; }
+  .hw-text p { font-size: 0.68rem; opacity: 0.7; margin-bottom: 6px; letter-spacing: 0.06em; }
+  .hw-text h3 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; }
+  .btn-hw {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--color-accent); background: #fff;
+    padding: 12px 24px; border-radius: var(--radius);
+    text-decoration: none; flex-shrink: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-hw:hover { opacity: 0.9; }
+  .btn-hw::after { content: '↗'; font-size: 0.9rem; }
+
+  /* ════════════════════════════════════
+     07 応募CTA
+  ════════════════════════════════════ */
+  .apply-cta { background: var(--color-bg); text-align: center; }
+  .cta-box {
+    max-width: 680px; margin: 0 auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius);
+    padding: 56px 48px;
+  }
+  .cta-box h2 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; margin-bottom: 10px; }
+  .cta-box > p { font-size: 0.78rem; color: var(--color-text-muted); margin-bottom: 32px; }
+  .cta-flex { display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .cta-phone { text-align: center; }
+  .cta-phone-hours { font-size: 0.62rem; color: var(--color-text-light); margin-bottom: 4px; }
+  .cta-phone-num {
+    font-family: var(--font-serif); font-size: 1.8rem; font-weight: 600; letter-spacing: 0.06em;
+  }
+  .cta-divider { width: 1px; height: 60px; background: var(--color-border); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--color-text); color: rgba(255,255,255,0.5);
+    padding: 32px 40px;
+  }
+  .footer-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .footer-logo { font-family: var(--font-serif); font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+  .footer-copy { font-size: 0.62rem; }
+
+  /* ── placeholder image fallback ── */
+  .img-placeholder {
+    width: 100%; height: 100%;
+    background: var(--color-surface-2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; color: var(--color-text-light); font-size: 0.72rem; text-align: center;
+  }
+  .img-placeholder svg { opacity: 0.3; }
+
+  /* ── smooth hover for interview cards ── */
+  .interview-card { transition: box-shadow 0.2s; }
+  .interview-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ HEADER ════════════════════ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-main">木屋製作所</span>
+      <span class="logo-sub">KIYA SEISAKUSHO</span>
+    </a>
+    <nav>
+      <a href="#">強み</a>
+      <a href="#">事業内容</a>
+      <a href="#">設備</a>
+      <a href="#">会社概要</a>
+      <a href="index.html" class="active">採用情報</a>
+      <a href="#apply" class="btn-cta">お問合せ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- パンくず -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    TOP <span>›</span> 採用情報
+  </div>
+</div>
+
+<!-- ════════════════════ 01 HERO ════════════════════ -->
+<section style="padding: 0; position: relative;">
+  <div class="hero">
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1600&q=80&fit=crop"
+        alt="工場で作業する社員"
+        onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><svg width=\'56\' height=\'56\' viewBox=\'0 0 80 80\' fill=\'none\' stroke=\'#b0ac9f\' stroke-width=\'1\'><rect x=\'10\' y=\'10\' width=\'60\' height=\'60\' rx=\'3\'/><circle cx=\'30\' cy=\'30\' r=\'8\'/><path d=\'M10 55 L28 38 L42 52 L55 38 L70 55\'/></svg><span>社員・職場の雰囲気写真（背景）</span></div>'"
+      >
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">RECRUIT</span>
+      <h1 class="hero-heading">ものづくりで、<br>社会を支える<br>仕事をしよう</h1>
+      <p class="hero-sub">木屋製作所は、あなたの成長を全力でサポートします。<br>一緒に次の百年をつくりましょう。</p>
+      <div class="hero-actions">
+        <a href="#apply" class="btn-primary">応募する</a>
+        <a href="#works" class="btn-ghost">仕事内容を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 02 私たちの仕事 ════════════════════ -->
+<section class="works" id="works">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-en">Our Work</p>
+      <h2 class="section-title">私たちの仕事</h2>
+      <p class="section-desc">木屋製作所では、主に3つの加工工程でトラック・物流機器の部品を製造しています。入社後は担当工程からスタートし、徐々に全工程を理解できる環境です。</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=80&fit=crop"
+            alt="プレス板金加工"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>工程写真 1（プレス板金加工）</div>'"
+          >
+        </div>
+        <div class="work-card-body">
+          <p class="work-num">WORK 01</p>
+          <h3>プレス板金加工</h3>
+          <p>プレス機械を用いて金属板を打ち抜き・曲げ・絞り加工します。量産から小ロットまで幅広く対応し、入社後は機械操作から検査まで段階的に習得できます。</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80&fit=crop"
+            alt="溶接加工"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>工程写真 2（溶接加工）</div>'"
+          >
+        </div>
+        <div class="work-card-body">
+          <p class="work-num">WORK 02</p>
+          <h3>溶接加工</h3>
+          <p>熱や圧力で金属同士を一体化する溶接加工。ハンド溶接・ロボット溶接設備を保有しており、未経験でも資格取得支援制度で着実にスキルアップできます。</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&fit=crop"
+            alt="金属塗装"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>工程写真 3（金属塗装）</div>'"
+          >
+        </div>
+        <div class="work-card-body">
+          <p class="work-num">WORK 03</p>
+          <h3>金属塗装</h3>
+          <p>水分・塩分・紫外線からサビを防ぐ塗装工程。シャワーコート・粉体塗装・手吹き塗装に対応したハイブリッドラインを担当します。</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&fit=crop"
+            alt="営業事務"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>職場写真 4（営業事務）</div>'"
+          >
+        </div>
+        <div class="work-card-body">
+          <p class="work-num">WORK 04</p>
+          <h3>営業事務</h3>
+          <p>受注管理・見積書作成・納期調整など、製造現場と顧客をつなぐ重要な役割です。PCを使ったデータ入力や電話・メール対応が主な業務で、ものづくりを事務面から支えます。</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=600&q=80&fit=crop"
+            alt="品質管理・検査"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>職場写真 5（品質管理・検査）</div>'"
+          >
+        </div>
+        <div class="work-card-body">
+          <p class="work-num">WORK 05</p>
+          <h3>品質管理・検査</h3>
+          <p>完成品の寸法・外観・機能を確認し、お客様へ確かな品質をお届けするための最終工程です。測定器を使った検査や記録業務を担当し、木屋製作所の品質を守る大切なポジションです。</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80&fit=crop"
+            alt="梱包出荷"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>職場写真 6（梱包出荷）</div>'"
+          >
+        </div>
+        <div class="work-card-body">
+          <p class="work-num">WORK 06</p>
+          <h3>梱包出荷</h3>
+          <p>製品を傷つけないよう丁寧に梱包し、正確な数量・納期でお客様へ届ける出荷業務です。伝票の確認から積み込みまでを担当し、ものづくりの最後を締めくくる大切な仕事です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 03 数字で見る ════════════════════ -->
+<section class="numbers">
+  <div class="section-inner">
+    <div class="section-header" style="text-align: center; margin-bottom: 36px;">
+      <p class="section-en" style="justify-content: center;">Numbers</p>
+      <h2 class="section-title">数字で見る木屋製作所</h2>
+      <p class="section-desc" style="margin: 10px auto 0; text-align: center;">働きやすい環境を数字で確認できます。</p>
+    </div>
+    <div class="infographic-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-accent-line)"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </div>
+        <div class="stat-num">41.8<span class="stat-unit">%</span></div>
+        <div class="stat-label">有給取得率<br><span style="font-size:0.58rem;color:var(--color-text-light);">付与日数（最大20日）に対して</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-accent-line)"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="stat-num">42.3<span class="stat-unit">歳</span></div>
+        <div class="stat-label">平均年齢</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-accent-line)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-num" style="font-size:1.6rem;">9年<span class="stat-unit">5ヶ月</span></div>
+        <div class="stat-label">平均勤続年数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-accent-line)"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="stat-num">8<span class="stat-unit"> : 2</span></div>
+        <div class="stat-label">男女比<br><span style="font-size:0.58rem;color:var(--color-text-light);">（男性：女性）</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-accent-line)"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div class="stat-num">216<span class="stat-unit">名</span></div>
+        <div class="stat-label">社員数<br><span style="font-size:0.58rem;color:var(--color-text-light);">（非正規・技能実習生含む）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 04 社員インタビュー ════════════════════ -->
+<section class="interview">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-en">Interview</p>
+      <h2 class="section-title">社員インタビュー</h2>
+      <p class="section-desc">実際に働く社員の声をお届けします。一問一答と1日のスケジュールで、入社後のリアルなイメージをつかんでください。</p>
+    </div>
+    <div class="interview-grid">
+
+      <!-- 中堅社員 -->
+      <div class="interview-card">
+        <div class="iv-photo-area">
+          <img
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80&fit=crop&crop=top"
+            alt="製造部 中堅社員"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>本人写真（正面）</div><div class=\'iv-role-badge\'>製造部 中堅社員</div>'"
+          >
+          <div class="iv-role-badge">製造部 中堅社員</div>
+        </div>
+        <div class="iv-body">
+          <div class="iv-photos-row">
+            <div class="iv-sub-photo">
+              <img
+                src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=300&q=80&fit=crop"
+                alt="仕事中写真①"
+                onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>仕事中写真①</div>'"
+              >
+            </div>
+            <div class="iv-sub-photo">
+              <img
+                src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=300&q=80&fit=crop"
+                alt="仕事中写真②"
+                onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>仕事中写真②</div>'"
+              >
+            </div>
+          </div>
+          <div class="iv-name">岩田 ○○</div>
+          <div class="iv-dept">製造部 ／ 勤続XX年</div>
+          <div class="iv-qa">
+            <div class="iv-q">木屋を選んだ決め手は？</div>
+            <div class="iv-a">ダミーテキスト：入社の理由・職場の第一印象などを記載します。</div>
+          </div>
+          <div class="iv-qa">
+            <div class="iv-q">やりがいを感じる瞬間は？</div>
+            <div class="iv-a">ダミーテキスト：仕事の醍醐味・達成感などを記載します。</div>
+          </div>
+          <div class="iv-qa">
+            <div class="iv-q">今後のビジョンは？</div>
+            <div class="iv-a">ダミーテキスト：キャリアパス・将来の展望などを記載します。</div>
+          </div>
+          <div class="iv-schedule">
+            <div class="iv-schedule-title">1日のスケジュール</div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">8:00</div><div class="iv-schedule-text">出社・朝礼</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">9:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">10:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">12:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">17:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 若手社員 -->
+      <div class="interview-card">
+        <div class="iv-photo-area">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=top"
+            alt="製造部 若手社員"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>本人写真（正面）</div><div class=\'iv-role-badge\'>製造部 若手社員</div>'"
+          >
+          <div class="iv-role-badge">製造部 若手社員</div>
+        </div>
+        <div class="iv-body">
+          <div class="iv-photos-row">
+            <div class="iv-sub-photo">
+              <img
+                src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=300&q=80&fit=crop"
+                alt="仕事中写真①"
+                onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>仕事中写真①</div>'"
+              >
+            </div>
+            <div class="iv-sub-photo">
+              <img
+                src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300&q=80&fit=crop"
+                alt="仕事中写真②"
+                onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>仕事中写真②</div>'"
+              >
+            </div>
+          </div>
+          <div class="iv-name">栗原 海斗</div>
+          <div class="iv-dept">製造部 ／ 勤続XX年</div>
+          <div class="iv-qa">
+            <div class="iv-q">職場の雰囲気は？</div>
+            <div class="iv-a">ダミーテキスト：職場の人間関係・チームワークなどを記載します。</div>
+          </div>
+          <div class="iv-qa">
+            <div class="iv-q">難しいと感じることは？</div>
+            <div class="iv-a">ダミーテキスト：仕事の難しさ・乗り越え方などを記載します。</div>
+          </div>
+          <div class="iv-qa">
+            <div class="iv-q">休日の過ごし方は？</div>
+            <div class="iv-a">ダミーテキスト：プライベートの充実・ワークライフバランスを記載します。</div>
+          </div>
+          <div class="iv-schedule">
+            <div class="iv-schedule-title">1日のスケジュール</div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">8:00</div><div class="iv-schedule-text">出社・朝礼</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">9:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">10:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">12:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">17:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 女性社員 -->
+      <div class="interview-card">
+        <div class="iv-photo-area">
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&fit=crop&crop=top"
+            alt="女性社員"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>本人写真（正面）</div><div class=\'iv-role-badge\'>〇〇部 女性社員</div>'"
+          >
+          <div class="iv-role-badge">〇〇部 女性社員</div>
+        </div>
+        <div class="iv-body">
+          <div class="iv-photos-row">
+            <div class="iv-sub-photo">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=300&q=80&fit=crop"
+                alt="仕事中写真①"
+                onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>仕事中写真①</div>'"
+              >
+            </div>
+            <div class="iv-sub-photo">
+              <img
+                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=300&q=80&fit=crop"
+                alt="仕事中写真②"
+                onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>仕事中写真②</div>'"
+              >
+            </div>
+          </div>
+          <div class="iv-name">上田 ○○</div>
+          <div class="iv-dept">〇〇部 ／ 勤続XX年</div>
+          <div class="iv-qa">
+            <div class="iv-q">女性として働きやすい？</div>
+            <div class="iv-a">ダミーテキスト：女性が働きやすい環境・制度の活用などを記載します。</div>
+          </div>
+          <div class="iv-qa">
+            <div class="iv-q">良いと思う福利厚生・制度は？</div>
+            <div class="iv-a">ダミーテキスト：福利厚生の実体験・満足している点を記載します。</div>
+          </div>
+          <div class="iv-qa">
+            <div class="iv-q">入社を考えている方へ一言</div>
+            <div class="iv-a">ダミーテキスト：求職者へのメッセージを記載します。</div>
+          </div>
+          <div class="iv-schedule">
+            <div class="iv-schedule-title">1日のスケジュール</div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">8:00</div><div class="iv-schedule-text">出社・朝礼</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">9:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">10:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">12:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+            <div class="iv-schedule-row"><div class="iv-schedule-time">17:00</div><div class="iv-schedule-text">〇〇〇〇〇</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 05 福利厚生 ════════════════════ -->
+<section class="welfare">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-en">Welfare</p>
+      <h2 class="section-title">福利厚生</h2>
+      <p class="section-desc">社員が長く安心して働けるよう、充実した福利厚生を整えています。</p>
+    </div>
+    <div class="welfare-grid">
+      <div class="welfare-card">
+        <div class="welfare-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+        </div>
+        <h3>資格取得・研修支援</h3>
+        <p>業務に必要な資格取得・研修受講費用を全額会社負担でサポートします。</p>
+        <p class="welfare-note">全額負担</p>
+      </div>
+      <div class="welfare-card">
+        <div class="welfare-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/></svg>
+        </div>
+        <h3>食事補助</h3>
+        <p>社内食堂を完備。昼食代の一部を会社が補助します。</p>
+        <p class="welfare-note">一部補助</p>
+      </div>
+      <div class="welfare-card">
+        <div class="welfare-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>育児休暇</h3>
+        <p>育児休暇制度あり。男性社員の取得実績もあり、安心して利用できます。</p>
+        <p class="welfare-note">男性取得実績あり</p>
+      </div>
+      <div class="welfare-card">
+        <div class="welfare-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>家族手当</h3>
+        <p>扶養家族に応じた家族手当を支給。家族全員の生活を応援します。</p>
+        <p class="welfare-note">手当あり</p>
+      </div>
+      <div class="welfare-card">
+        <div class="welfare-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>健康診断</h3>
+        <p>年1回の定期健康診断を実施。業務内容に応じた特殊健康診断も行います。</p>
+        <p class="welfare-note">年1回（特殊健診あり）</p>
+      </div>
+      <div class="welfare-card">
+        <div class="welfare-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>熱中症対策</h3>
+        <p>夏季にドリンク・飴を支給。作業環境の安全管理を徹底しています。</p>
+        <p class="welfare-note">夏季ドリンク・飴支給</p>
+      </div>
+      <div class="welfare-card">
+        <div class="welfare-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>誕生月記念品</h3>
+        <p>誕生月に記念品を贈呈。社員一人ひとりを大切にする文化があります。</p>
+        <p class="welfare-note">記念品あり</p>
+      </div>
+      <div class="welfare-card" style="background: var(--color-surface);">
+        <div style="margin-bottom: 12px;">
+          <div style="font-size: 0.72rem; font-weight: 700; margin-bottom: 8px;">その他の待遇</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="tag">社会保険完備</span>
+            <span class="tag">昇給・賞与</span>
+            <span class="tag">退職金制度</span>
+            <span class="tag">土日休み</span>
+            <span class="tag">年間休日118日</span>
+            <span class="tag">長期連休（平均9日）</span>
+            <span class="tag">車通勤可</span>
+            <span class="tag">通勤手当全額</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 06 募集要項 ════════════════════ -->
+<section class="recruit">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-en">Requirements</p>
+      <h2 class="section-title">募集要項</h2>
+    </div>
+    <div class="hellowork-banner">
+      <div class="hw-text">
+        <p>RECRUIT INFORMATION</p>
+        <h3>詳細な給与・賞与などの募集要項は<br>こちらでご確認いただけます。</h3>
+      </div>
+      <a href="https://entori.jp/kiya-ss" class="btn-hw" target="_blank">詳しくはこちら</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 07 応募CTA ════════════════════ -->
+<section class="apply-cta" id="apply">
+  <div class="section-inner">
+    <div class="cta-box">
+      <h2>あなたのご応募をお待ちしています</h2>
+      <p>少しでも興味をお持ちでしたら、まずはお気軽にご連絡ください。<br>見学・相談のみも歓迎します。</p>
+      <div class="cta-flex">
+        <div class="cta-phone">
+          <p class="cta-phone-hours">お電話受付時間: 平日 8:00 – 17:00</p>
+          <div class="cta-phone-num">0XX-XXX-XXXX</div>
+        </div>
+        <div class="cta-divider"></div>
+        <a href="https://entori.jp/kiya-ss" class="btn-primary" style="padding: 14px 36px; font-size: 0.82rem;" target="_blank">応募フォームへ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">木屋製作所 — KIYA SEISAKUSHO</div>
+      <div style="font-size: 0.6rem; color: rgba(255,255,255,0.35); margin-top: 4px;">埼玉県入間郡毛呂山町市場502-3</div>
+    </div>
+    <p class="footer-copy">Copyright &copy; 木屋製作所 All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
