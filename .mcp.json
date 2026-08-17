@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rakko-keyword": {
+      "type": "http",
+      "url": "https://api.rakkokeyword.com/mcp"
+    }
+  }
+}
